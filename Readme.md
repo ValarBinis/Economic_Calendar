@@ -7,6 +7,11 @@
 3. 获取同类经济事件历史表现（`actual vs forecast`：低于/符合/超预期）
 4. 获取同类事件历史价格影响（`5m/30m/1h/4h/1d/5d`）
 
+## 服务介绍
+
+本服务面向外汇交易与事件驱动分析场景，基于 TradingKey API 提供“经济日历 + 历史表现 + 历史价格影响”能力。
+服务支持快速定位高影响数据发布时间、假期流动性风险，以及同类事件在多个时间窗口下的价格方向和波动统计，可直接用于交易前风险评估与事件复盘。
+
 ## 项目结构
 
 - `Economic_Calendar.py`：MCP 服务入口（FastMCP）
@@ -44,22 +49,7 @@ uv pip install -r requirements.txt
 uv run Economic_Calendar.py
 ```
 
-## MCP 服务器配置
-
-以下配置可直接用于 MCP Client（如 Claude Desktop）连接本项目。
-
-```json
-{
-  "mcpServers": {
-    "economic_calendar": {
-      "command": "uv",
-      "args": ["run", "Economic_Calendar.py"]
-    }
-  }
-}
-```
-
-## 服务配置
+## 服务配置（Server config）
 
 如果你在魔塔社区通过 README 自动解析创建 MCP 服务，建议保留以下配置块（可被识别为服务配置模板）：
 
@@ -84,16 +74,12 @@ uv run Economic_Calendar.py
 }
 ```
 
-如果你使用托管后的 HTTP/SSE 地址（而不是本地 `command` 启动），可使用：
+## 托管后连接说明（可选）
 
-```json
-{
-  "mcpServers": {
-    "economic_calendar": {
-      "url": "https://<your-host>/sse"
-    }
-  }
-}
+如果你使用托管后的 HTTP/SSE 地址（而不是本地 `command` 启动），连接端可将服务地址设置为：
+
+```text
+https://<your-host>/sse
 ```
 
 ## MCP Tools
