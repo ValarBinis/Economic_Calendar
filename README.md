@@ -44,6 +44,58 @@ uv pip install -r requirements.txt
 uv run Economic_Calendar.py
 ```
 
+## MCP 服务器配置
+
+以下配置可直接用于 MCP Client（如 Claude Desktop）连接本项目。
+
+```json
+{
+  "mcpServers": {
+    "economic_calendar": {
+      "command": "uv",
+      "args": ["run", "Economic_Calendar.py"]
+    }
+  }
+}
+```
+
+## 服务配置（魔塔社区）
+
+如果你在魔塔社区通过 README 自动解析创建 MCP 服务，建议保留以下配置块（可被识别为服务配置模板）：
+
+```json
+{
+  "mcpServers": {
+    "economic_calendar": {
+      "command": "uv",
+      "args": ["run", "Economic_Calendar.py"],
+      "env": {
+        "MCP_TRANSPORT": "sse",
+        "MCP_SERVER_HOST": "0.0.0.0",
+        "MCP_SERVER_PORT": "8000",
+        "TRADINGKEY_DEFAULT_SYMBOL": "USDCNH",
+        "TRADINGKEY_TIMEOUT_SECONDS": "20",
+        "TRADINGKEY_CACHE_TTL_SECONDS": "300",
+        "TRADINGKEY_HEADERS_JSON": "{\"accept\":\"application/json, text/plain, */*\",\"x-metadata-locale\":\"en-US\"}",
+        "TRADINGKEY_COOKIES_JSON": "{\"_clck\":\"<your_cookie>\",\"_ga\":\"<your_cookie>\"}"
+      }
+    }
+  }
+}
+```
+
+如果你使用托管后的 HTTP/SSE 地址（而不是本地 `command` 启动），可使用：
+
+```json
+{
+  "mcpServers": {
+    "economic_calendar": {
+      "url": "https://<your-host>/sse"
+    }
+  }
+}
+```
+
 ## MCP Tools
 
 1. `tool_get_economic_calendar`
