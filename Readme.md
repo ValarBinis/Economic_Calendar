@@ -49,9 +49,9 @@ uv pip install -r requirements.txt
 uv run Economic_Calendar.py
 ```
 
-## 服务配置（Server config）
+## 服务配置
 
-如果你在魔塔社区通过 README 自动解析创建 MCP 服务，建议保留以下配置块（可被识别为服务配置模板）：
+如果你在魔塔社区通过 Readme.md 自动解析创建 MCP 服务，建议保留以下配置块（Server config 模板）：
 
 ```json
 {
